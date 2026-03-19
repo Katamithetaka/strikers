@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://2wrxxpqq40tn"]
+
+[ext_resource type="Script" uid="uid://b4heg3ds7p6us" path="res://camera_3d.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cv5f65dkxqc44" path="res://main_character.gd" id="1_ig7tw"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7dm0k"]
+height = 17.0
+radius = 3.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+emission_enabled = true
+emission = Color(0.38188466, 2.5509298e-06, 0.24706954, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0xm2m"]
+material = SubResource("StandardMaterial3D_ig7tw")
+top_radius = 3.5
+bottom_radius = 3.5
+height = 17.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+size = Vector3(400, 1, 200)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+emission_enabled = true
+emission = Color(4.0911138e-07, 0, 0.2899391, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lquwl"]
+size = Vector3(400, 1, 200)
+
+[node name="Main" type="Node3D" unique_id=478203214]
+
+[node name="Ray" type="RayCast3D" parent="." unique_id=1565346178]
+transform = Transform3D(50.03, 0, 0, 0, 50.03, 0, 0, 0, 50.03, 0, 0, 0)
+target_position = Vector3(0, 0, 0)
+collision_mask = 2147483648
+hit_from_inside = true
+debug_shape_custom_color = Color(1, 0, 0, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1228913497]
+transform = Transform3D(1, 0, 0, 0, 0.33216116, 0.94322264, 0, -0.94322264, 0.33216116, 0, 164.43, 77.025)
+current = true
+size = 205.365
+script = ExtResource("1_0xm2m")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2087770340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.715, 8.905, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1365054808]
+shape = SubResource("CylinderShape3D_7dm0k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1575399435]
+mesh = SubResource("CylinderMesh_0xm2m")
+
+[node name="ClickCollisionBox" type="StaticBody3D" parent="." unique_id=789527129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.905, 0)
+collision_layer = 2147483648
+collision_mask = 2147483648
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClickCollisionBox" unique_id=576454441]
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=634802474]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2027650695]
+transform = Transform3D(400, 0, 0, 0, 1, 0, 0, 0, 200, 0, 0, 0)
+mesh = SubResource("BoxMesh_h2yge")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1449422933]
+shape = SubResource("BoxShape3D_lquwl")
