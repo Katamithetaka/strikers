@@ -18,5 +18,4 @@ func _process(delta):
 	ray.target_position = Vector3(to.x, to.y, to.z);
 	if ray.is_colliding():
 		current_mouse_position = ray.get_collision_point()
-		print(current_mouse_position)
 		
