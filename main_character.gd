@@ -18,14 +18,17 @@ func _input(event):
 			target = $"../Camera3D".current_mouse_position;
 		if event.button_index == 1:
 			var world_target = $"../Camera3D".current_mouse_position
-			$StrikeHitbox.strike((world_target - position).normalized());
+			var dir = (world_target - position);
+			dir.y = 0;
+			$StrikeHitbox.strike(dir.normalized());
 
 func _process(delta: float) -> void: 
 	var world_target = $"../Camera3D".current_mouse_position
 	$"DirectionToCursor".target_position = world_target - position
+	
 
 func _physics_process(delta: float) -> void:
-
+	target.y = position.y;
 	velocity = position.direction_to(target) * SPEED
 	# look_at(target)
 	if position.distance_to(target) > 30:

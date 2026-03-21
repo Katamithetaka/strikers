@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://sty3xijv44x"
+path="res://.godot/imported/Clack sound.mp3-a1eda2aecff7a53afb5d4bec07b3ab74.mp3str"
+
+[deps]
+
+source_file="res://Clack sound.mp3"
+dest_files=["res://.godot/imported/Clack sound.mp3-a1eda2aecff7a53afb5d4bec07b3ab74.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

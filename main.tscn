@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b4heg3ds7p6us" path="res://camera_3d.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://cv5f65dkxqc44" path="res://main_character.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cft0t05m5e4wv" path="res://core.gd" id="2_1bvp3"]
 [ext_resource type="Script" uid="uid://by1ymq5v5vha7" path="res://strike_hitbox.gd" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://sty3xijv44x" path="res://Clack sound.mp3" id="3_lquwl"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_h2yge"]
 height = 5.0
@@ -38,6 +40,32 @@ radius = 20.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_lquwl"]
 size = Vector3(1000000, 1, 10000000)
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2yge"]
+friction = 0.0
+bounce = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+emission_enabled = true
+emission = Color(3.04427e-06, 0.4403359, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_272bh"]
+material = SubResource("StandardMaterial3D_7mycd")
+size = Vector3(400, 50, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+size = Vector3(400, 100, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+emission_enabled = true
+emission = Color(1.0227784e-06, 0.4493385, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+material = SubResource("StandardMaterial3D_h2yge")
+size = Vector3(10, 50, 200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mycd"]
+size = Vector3(10, 100, 200)
+
 [sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
@@ -61,18 +89,34 @@ size = 205.365
 script = ExtResource("1_0xm2m")
 
 [node name="Core" type="RigidBody3D" parent="." unique_id=489352059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 collision_layer = 264
 collision_mask = 264
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("2_1bvp3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Core" unique_id=311503913]
 shape = SubResource("CylinderShape3D_h2yge")
 debug_color = Color(0.8514384, 0.67685825, 7.70092e-07, 0.41960785)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Core" unique_id=939780125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.536743e-07, 0)
 mesh = SubResource("CylinderMesh_7mycd")
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Core" unique_id=216503800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+stream = ExtResource("3_lquwl")
+volume_db = 15.0
+pitch_scale = 10.0
+
 [node name="Player" type="CharacterBody3D" parent="." unique_id=2087770340]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.715, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.715, 8.5, 0)
+collision_layer = 513
+collision_mask = 513
 script = ExtResource("1_ig7tw")
 
 [node name="DirectionToCursor" type="RayCast3D" parent="Player" unique_id=986847348]
@@ -101,6 +145,54 @@ collision_mask = 2147483648
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ClickCollisionBox" unique_id=576454441]
 shape = SubResource("BoxShape3D_lquwl")
 
+[node name="WallS" type="StaticBody3D" parent="." unique_id=1411619935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
+collision_layer = 776
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallS" unique_id=771305899]
+mesh = SubResource("BoxMesh_272bh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallS" unique_id=580791228]
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="WallN" type="StaticBody3D" parent="." unique_id=644866366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+collision_layer = 776
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallN" unique_id=926001581]
+mesh = SubResource("BoxMesh_272bh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallN" unique_id=388665500]
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="WallE" type="StaticBody3D" parent="." unique_id=857783512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 0)
+collision_layer = 776
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallE" unique_id=1304472210]
+mesh = SubResource("BoxMesh_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallE" unique_id=807427927]
+shape = SubResource("BoxShape3D_7mycd")
+
+[node name="WallW" type="StaticBody3D" parent="." unique_id=1635176064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200, 0, 0)
+collision_layer = 776
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallW" unique_id=1879328968]
+mesh = SubResource("BoxMesh_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallW" unique_id=293372463]
+shape = SubResource("BoxShape3D_7mycd")
+
 [node name="Ground" type="StaticBody3D" parent="." unique_id=634802474]
 collision_layer = 256
 collision_mask = 256
@@ -113,4 +205,9 @@ surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1449422933]
 shape = SubResource("BoxShape3D_lquwl")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1096155710]
+stream = ExtResource("3_lquwl")
+pitch_scale = 10.0
+
+[connection signal="body_entered" from="Core" to="Core" method="_on_body_entered"]
 [connection signal="body_entered" from="Player/StrikeHitbox" to="Player/StrikeHitbox" method="_on_body_entered"]
